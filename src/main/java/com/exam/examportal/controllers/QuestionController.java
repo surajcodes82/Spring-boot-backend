@@ -18,7 +18,7 @@ import java.security.Principal;
 import java.util.*;
 
 @RestController
-@CrossOrigin(origins = "http://localhost:4200")
+@CrossOrigin(origins = { "http://localhost:4200", "http://127.0.0.1:4200", "https://aiexamportal.netlify.app" })
 @RequestMapping(path = "/question")
 public class QuestionController {
 

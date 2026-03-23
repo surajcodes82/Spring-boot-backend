@@ -20,20 +20,19 @@ public class UserServiceImpl implements UserService {
     @Autowired
     private RoleRepository roleRepository;
 
-
     // creating user
     @Override
     public User createUser(User user, Set<UserRole> userRoles) throws Exception {
 
         User local = this.userRepository.findByUsername(user.getUsername());
 
-        if(local != null){
+        if (local != null) {
             System.out.println("User already exist");
             throw new UserFoundException();
-        }else {
+        } else {
             // create user
 
-            for(UserRole userRole : userRoles){
+            for (UserRole userRole : userRoles) {
                 roleRepository.save(userRole.getRole());
             }
 
@@ -55,5 +54,9 @@ public class UserServiceImpl implements UserService {
         this.userRepository.deleteById(id);
     }
 
+    @Override
+    public User createOrUpdate(User user) {
+        return this.userRepository.save(user);
+    }
 
 }

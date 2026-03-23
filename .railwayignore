@@ -1,0 +1,13 @@
+# Exclude local build output
+/target/
+
+# Exclude local runtime DB files that may be locked
+/data/*.db
+/data/*.mv.db
+/data/*.trace.db
+
+# Exclude IDE/output clutter
+/bin/
+/.settings/
+/.classpath
+/.project

@@ -19,7 +19,7 @@ import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping(path = "/admin/analytics")
-@CrossOrigin(origins = "http://localhost:4200")
+@CrossOrigin(origins = { "http://localhost:4200", "http://127.0.0.1:4200", "https://aiexamportal.netlify.app" })
 public class AnalyticsController {
 
     @Autowired

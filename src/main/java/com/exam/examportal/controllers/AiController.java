@@ -21,7 +21,8 @@ import java.util.List;
 import java.util.Map;
 
 @RestController
-@CrossOrigin(origins = { "http://localhost:4200", "http://127.0.0.1:4200" }, allowedHeaders = "*")
+@CrossOrigin(origins = { "http://localhost:4200", "http://127.0.0.1:4200",
+        "https://aiexamportal.netlify.app" }, allowedHeaders = "*")
 @RequestMapping(path = "/ai")
 public class AiController {
 

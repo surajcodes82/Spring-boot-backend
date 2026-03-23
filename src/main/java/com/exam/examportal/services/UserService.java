@@ -7,13 +7,16 @@ import java.util.Set;
 
 public interface UserService {
 
-    //create user
+    // create user
     public User createUser(User user, Set<UserRole> userRoles) throws Exception;
 
     // get User
     public User getUser(String userName);
 
-    //Delete user
+    // Delete user
     public void deleteUser(Long id);
+
+    // Create or update an existing user
+    public User createOrUpdate(User user);
 
 }

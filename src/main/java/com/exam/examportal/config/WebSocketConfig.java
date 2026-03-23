@@ -23,7 +23,7 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
     public void registerStompEndpoints(StompEndpointRegistry registry) {
         // Register the endpoint that clients will connect to
         registry.addEndpoint("/proctoring-signaling")
-                .setAllowedOrigins("http://localhost:4200")
+                .setAllowedOrigins("http://localhost:4200", "http://127.0.0.1:4200", "https://aiexamportal.netlify.app")
                 .withSockJS();
     }
 }

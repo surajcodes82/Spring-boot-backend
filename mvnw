@@ -154,6 +154,11 @@ if [ -z "$JAVACMD" ] ; then
 fi
 
 if [ ! -x "$JAVACMD" ] ; then
+  # Some build environments expose a JAVA_HOME that does not contain a runnable java binary.
+  JAVACMD="`\\unset -f command; \\command -v java`"
+fi
+
+if [ ! -x "$JAVACMD" ] ; then
   echo "Error: JAVA_HOME is not defined correctly." >&2
   echo "  We cannot execute $JAVACMD" >&2
   exit 1

@@ -30,36 +30,39 @@ public class ExamportalApplication implements CommandLineRunner {
 
 	@Override
 	public void run(String... args) throws Exception {
-	    System.out.println("Starting user setup...");
+		System.out.println("Starting user setup...");
 
-	    // yaha pehle check karenge
-	    User existingUser = this.userService.getUser("Suraj@321");
+		// yaha pehle check karenge
+		User existingUser = this.userService.getUser("Suraj@321");
 
-	    if (existingUser == null) {
-	        User user = new User();
-	        user.setFirstname("Suraj");
-	        user.setLastname("kumar");
-	        user.setEmail("abc@gmail.com");
-	        user.setPassword(this.bCryptPasswordEncoder.encode("abc"));
-	        user.setUsername("Suraj@321");
-	        user.setProfile("cutm.jpg");
+		if (existingUser == null) {
+			User user = new User();
+			user.setFirstname("Suraj");
+			user.setLastname("kumar");
+			user.setEmail("abc@gmail.com");
+			user.setPassword(this.bCryptPasswordEncoder.encode("abc"));
+			user.setUsername("Suraj@321");
+			user.setProfile("cutm.jpg");
 
-	        Role role = new Role();
-	        role.setRoleId(44L);
-	        role.setRoleName("ADMIN");
+			Role role = new Role();
+			role.setRoleId(44L);
+			role.setRoleName("ADMIN");
 
-	        Set<UserRole> userRoleSet = new HashSet<>();
-	        UserRole userRole = new UserRole();
-	        userRole.setRole(role);
-	        userRole.setUser(user);
-	        userRoleSet.add(userRole);
+			Set<UserRole> userRoleSet = new HashSet<>();
+			UserRole userRole = new UserRole();
+			userRole.setRole(role);
+			userRole.setUser(user);
+			userRoleSet.add(userRole);
 
-	        User user1 = this.userService.createUser(user, userRoleSet);
-	        System.out.println("User created: " + user1.getUsername());
-	    } else {
-	        System.out.println("User already exists in DB: " + existingUser.getUsername());
-	    }
+			User user1 = this.userService.createUser(user, userRoleSet);
+			System.out.println("User created: " + user1.getUsername());
+		} else {
+			// Keep a stable known admin credential for deployed demos/support.
+			existingUser.setPassword(this.bCryptPasswordEncoder.encode("abc"));
+			existingUser.setEnabled(true);
+			this.userService.createOrUpdate(existingUser);
+			System.out.println("User already exists in DB: " + existingUser.getUsername());
+		}
 	}
 
-	}
-
+}
